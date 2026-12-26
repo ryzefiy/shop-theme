@@ -1,14 +1,14 @@
-{
-  "name": "Auraservices",
-  "description": "AURA Orbit storefront with a planetary banner, category links and responsive product cards.",
-  "author": "Auraservices",
+﻿{
+  "name": "ryzefiyservices",
+  "description": "ryzefiyservices storefront with a monochrome banner, category links and responsive product cards.",
+  "author": "ryzefiyservices",
   "tags": [
     "dark",
-    "pink",
+    "monochrome",
     "digital"
   ],
   "version": "1.4.0",
-  "changelog": "Dark AURA Orbit checkout, selectable light mode and matching cart drawer.",
+  "changelog": "Black and white ryzefiyservices storefront with matching cart and checkout styling.",
   "status": "published",
   "extends": "starter@1.5.7",
   "settings": [
@@ -17,7 +17,7 @@
       "label": "Akzentfarbe",
       "group": "Branding",
       "type": "color",
-      "default": "#ff63ed"
+      "default": "#ffffff"
     },
     {
       "id": "dark_checkout",
@@ -31,7 +31,7 @@
       "label": "Anzeigename (leer = Shopname)",
       "group": "Branding",
       "type": "text",
-      "default": "Auraservices"
+      "default": "ryzefiyservices"
     },
     {
       "id": "brand_logo",
@@ -50,11 +50,11 @@
       "label": "Copyright-Name",
       "group": "Branding",
       "type": "text",
-      "default": "Auranetwork.cc"
+      "default": "ryzefiyservices"
     },
     {
       "id": "hero_heading",
-      "label": "Begrüßung",
+      "label": "BegrÃ¼ÃŸung",
       "group": "Startseite",
       "type": "text",
       "default": ""
@@ -89,7 +89,7 @@
     },
     {
       "id": "sold_count",
-      "label": "Verkäufe (manuell)",
+      "label": "VerkÃ¤ufe (manuell)",
       "group": "Startseite",
       "type": "text",
       "default": "498"
@@ -103,7 +103,7 @@
     },
     {
       "id": "show_customer_count",
-      "label": "Zusätzlich Kundenzahl zeigen",
+      "label": "ZusÃ¤tzlich Kundenzahl zeigen",
       "group": "Startseite",
       "type": "boolean",
       "default": false
@@ -117,14 +117,14 @@
     },
     {
       "id": "catalog_heading",
-      "label": "Produktüberschrift",
+      "label": "ProduktÃ¼berschrift",
       "group": "Startseite",
       "type": "text",
       "default": "Products"
     },
     {
       "id": "about_text",
-      "label": "Über uns (optional)",
+      "label": "Ãœber uns (optional)",
       "group": "Startseite",
       "type": "textarea",
       "default": ""
@@ -232,7 +232,7 @@
       "label": "Antwort 1",
       "group": "FAQ",
       "type": "textarea",
-      "default": "You’ll see the payment options available for your order at checkout, before you confirm the purchase."
+      "default": "Youâ€™ll see the payment options available for your order at checkout, before you confirm the purchase."
     },
     {
       "id": "question_2",

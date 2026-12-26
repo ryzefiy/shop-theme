@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @source "../**/*.liquid";
 /*
@@ -66,7 +66,7 @@
 
 /*
  * Design tokens: each `--color-*` generates its utilities (`--color-card` gives `bg-card`,
- * `bg-card/70`, …), so the palette changes here, darkest to lightest.
+ * `bg-card/70`, â€¦), so the palette changes here, darkest to lightest.
  */
 @theme {
   --color-surface: #0b0a10;
@@ -74,7 +74,7 @@
   --color-panel: #121212;
   --color-card: #141414;
   --color-well: #181818;
-  --color-price: #ff63ed;
+  --color-price: #ffffff;
   --font-sans: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -91,7 +91,7 @@
  * Stock of the product page's variants. The page is cached without stock state;
  * the storefront script sets each variant chip's live `data-availability`, and
  * these variants style what sits inside the chip by it (`hidden sold-out:block`).
- * (`group-data-[availability=sold_out]:` can't be used — the build's candidate
+ * (`group-data-[availability=sold_out]:` can't be used â€” the build's candidate
  * scanner splits class names at the `=`.)
  */
 @custom-variant in-stock (&:where([data-availability="in_stock"] *));
@@ -170,11 +170,11 @@
   --ink: #faf8ff;
   --panel: #15141c;
   --accent: var(--color-price);
-  --accent-ink: #1c091b;
+  --accent-ink: #000000;
   --gutter: clamp(16px, 3.35vw, 56px);
   --space: clamp(54px, 7vw, 100px);
-  background: radial-gradient(ellipse 75% 520px at 85% 0, #24112d66, transparent),
-    radial-gradient(ellipse 70% 520px at 0% 64%, #25144442, transparent), var(--color-canvas);
+  background: radial-gradient(ellipse 75% 520px at 85% 0, #ffffff0d, transparent),
+    radial-gradient(ellipse 70% 520px at 0% 64%, #ffffff08, transparent), var(--color-canvas);
   color: var(--ink);
   overflow-wrap: anywhere;
   min-height: 100vh;
@@ -223,7 +223,7 @@
 }
 .welcome::after { content: ""; position: absolute; inset: 0; pointer-events: none; border: 1px solid #ffc9fc14; border-radius: inherit }
 .cover, .starlight, .welcome::before { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
-.cover { z-index: -3; object-fit: cover; object-position: center }
+.cover { z-index: -3; object-fit: cover; object-position: center; filter: grayscale(1) }
 .welcome::before { content: ""; z-index: -1 }
 .custom-cover::before { background: linear-gradient(90deg, #08050ef5, #08050ea6 47%, #08050e26) }
 .starlight { z-index: -2; overflow: hidden }
@@ -358,7 +358,7 @@ body img[alt^="Powered by " i][alt$=" Novinzo" i] { display: none !important }
   margin-inline: calc(-1 * var(--pad)); padding: 32px var(--pad) 19px;
   position: relative; isolation: isolate; display: flex; flex-wrap: wrap;
   align-items: flex-end; justify-content: space-between; gap: 8px 14px;
-  background: radial-gradient(ellipse at 75% 0, #571f563d, transparent 75%);
+  background: radial-gradient(ellipse at 75% 0, #ffffff0d, transparent 75%);
 }
 .purchase-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 39%; z-index: -2 }
 .purchase-title:has(.purchase-art) { padding-top: clamp(76px,7vw,100px) }
@@ -540,8 +540,8 @@ body img[alt^="Powered by " i][alt$=" Novinzo" i] { display: none !important }
 /* Orbit purchase flow. Scope all hosted styles to the two Novinzo components.
    Keep the drawer's positioning, scrolling, focus management and controls native. */
 nz-cart-drawer, nz-checkout-form {
-  --orbit-action: var(--color-price, #ff63ed);
-  --orbit-action-text: #200b1c;
+  --orbit-action: var(--color-price, #ffffff);
+  --orbit-action-text: #000000;
   --orbit-radius: 14px;
   font-family: var(--font-sans);
 }
@@ -558,7 +558,7 @@ nz-cart-drawer [data-cart-part="panel"] {
   box-shadow: 0 16px 70px #08040e66;
 }
 nz-cart-drawer [data-cart-part="header"] {
-  background: linear-gradient(90deg, #130d20b0, transparent 78%), url("./aura-orbit.webp") 57% center / cover;
+  background: linear-gradient(90deg, #000000b0, transparent 78%), url("./aura-orbit.webp") 57% center / cover;
   color: #fff; padding: 28px 22px; min-height: 106px; border-bottom: 1px solid #ffffff0f;
 }
 nz-cart-drawer [data-cart-part="title"] {
@@ -609,7 +609,7 @@ html:has(.orbit-checkout-banner) {
   display: flex; justify-content: space-between; align-items: center; gap: 18px;
   width: min(100%,1080px); margin: 0 auto clamp(16px,2.2vw,28px);
   border-radius: 20px; padding: 20px clamp(18px,3vw,40px); min-height: clamp(100px,13vw,148px);
-  background: #100917 url("./aura-orbit.webp") center 48% / cover;
+  background: linear-gradient(120deg,#000,#252525 52%,#000);
   color: #fcfaff; overflow-wrap: anywhere;
 }
 .orbit-checkout-banner .brand { max-width: 55%; text-shadow: 0 1px 4px #130719b3 }
@@ -627,7 +627,7 @@ nz-checkout-form {
   --nz-ink: #211929;
   --nz-accent: var(--orbit-action);
   --nz-on-accent: var(--orbit-action-text);
-  --nz-focus: color-mix(in srgb,var(--orbit-action) 57%,#370728);
+  --nz-focus: color-mix(in srgb,var(--orbit-action) 57%,#303030);
   --nz-roundness: 1;
   color-scheme: light;
 }
@@ -650,8 +650,8 @@ html:has(nz-checkout-form.orbit-dark) {
   background: var(--nz-page);
 }
 body:has(nz-checkout-form.orbit-dark) {
-  background: radial-gradient(ellipse 75% 540px at 78% 0, #40184955, transparent),
-    radial-gradient(ellipse 66% 490px at 6% 53%, #26174344, transparent), var(--nz-page);
+  background: radial-gradient(ellipse 75% 540px at 78% 0, #ffffff0d, transparent),
+    radial-gradient(ellipse 66% 490px at 6% 53%, #ffffff08, transparent), var(--nz-page);
 }
 nz-checkout-form.orbit-dark {
   color-scheme: dark;
@@ -688,7 +688,7 @@ nz-checkout-form.orbit-dark :is(input,textarea,select):autofill {
 nz-checkout-form.orbit-dark [data-nz-part="tabs"] { background: var(--nz-field) }
 nz-checkout-form.orbit-dark [role="tab"] { color: var(--orbit-muted) }
 nz-checkout-form.orbit-dark [role="tab"][aria-selected="true"] {
-  color: var(--nz-ink); background: #32253b; box-shadow: inset 0 0 0 1px #68436f;
+  color: var(--nz-ink); background: #32253b; box-shadow: inset 0 0 0 1px #777777;
 }
 nz-checkout-form.orbit-dark [data-nz-part="tile"] {
   background: #1c1926; color: var(--nz-ink);

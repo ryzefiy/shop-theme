@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 360"><defs>
+﻿<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 360"><defs>
 <filter id="light" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur stdDeviation="17"/></filter>
 <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
-<radialGradient id="cloud"><stop stop-color="#f524b6"/><stop offset="1" stop-color="#600338" stop-opacity="0"/></radialGradient>
+<radialGradient id="cloud"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#333333" stop-opacity="0"/></radialGradient>
 <radialGradient id="sky"><stop stop-color="#400b32"/><stop offset="1" stop-color="#080610"/></radialGradient>
-<linearGradient id="pink" x2="0" y2="1"><stop stop-color="#f500ff"/><stop offset="1" stop-color="#ff00ab"/></linearGradient>
+<linearGradient id="pink" x2="0" y2="1"><stop stop-color="#d9d9d9"/><stop offset="1" stop-color="#777777"/></linearGradient>
 <filter id="mist"><feTurbulence baseFrequency=".014" numOctaves="5" seed="12" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 0 0 0 .11  0 0 .8 0 0  2 0 0 0 -.75"/></filter>
 </defs><rect width="640" height="360" fill="#030610"/><ellipse cx="314" cy="193" rx="430" ry="195" fill="url(#sky)"/>
 <rect width="640" height="360" filter="url(#mist)" opacity=".085"/><circle cx="494" cy="257" r="0.4" fill="#ffeaff" opacity="0.14"/>

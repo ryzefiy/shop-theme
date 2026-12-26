@@ -1,12 +1,8 @@
-{% assign brand = settings.brand_name | default: store.name %}
+﻿{% assign brand = settings.brand_name | default: store.name %}
 {% assign logo = settings.brand_logo | default: store.logoImageUrl %}
 <a href="/" class="brand" aria-label="{{ brand }}">
   {% if logo %}
     <img src="{{ logo | image_url: width: 96 }}" alt="" width="40" height="40">
-    <span>{{ brand }}</span>
-  {% elsif brand == 'Auraservices' %}
-    <img class="wordmark" src="{{ 'aura-wordmark.svg' | asset_url }}" alt="{{ brand }}" width="138" height="42">
-  {% else %}
-    <span>{{ brand }}</span>
   {% endif %}
+  <span>{{ brand }}</span>
 </a>
