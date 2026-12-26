@@ -1,0 +1,16 @@
+{% assign kind = variant.name | downcase | strip %}
+<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {% if kind contains 'bundle' or kind contains 'full set' or kind contains 'komplett' %}
+    <rect x="14" y="8" width="8" height="14" rx="1.8"/><path d="M11 16H4q-2 0-2-2V5q0-2 2-2h14q2 0 2 2M8 16v4m-3 0h6M18 19h.1"/>
+  {% elsif kind contains 'mobile' or kind contains 'phone' or kind contains 'android' or kind == 'ios' %}
+    <rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 19h2"/>
+  {% elsif kind contains 'desktop' or kind == 'pc' or kind contains 'windows' %}
+    <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8"/>
+  {% elsif kind contains 'lifetime' or kind contains 'permanent' %}
+    <path d="M12 12c-2.5-3-4-5-6-5a5 5 0 0 0 0 10c4 0 8-10 12-10a5 5 0 0 1 0 10c-2 0-3.5-2-6-5Z"/>
+  {% elsif variant.recurrence or kind contains 'day' or kind contains 'week' or kind contains 'month' or kind contains 'year' or kind contains 'hour' %}
+    <circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/>
+  {% else %}
+    <path d="m12 2 9.5 5.2v9.6L12 22l-9.5-5.2V7.2ZM3 7l9 5 9-5M12 12v10M7 5l9 5"/>
+  {% endif %}
+</svg>

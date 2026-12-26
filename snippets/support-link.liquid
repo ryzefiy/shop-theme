@@ -1,0 +1,9 @@
+{% assign prefix = settings.support_url | slice: 0, 8 %}
+{% assign invite = settings.discord_url | slice: 0, 8 %}
+{% if prefix == 'https://' %}
+  <a href="{{ settings.support_url }}" target="_blank" rel="noopener noreferrer">{{ label }}</a>
+{% elsif store.supportEmail != blank %}
+  <a href="mailto:{{ store.supportEmail }}">{{ label }}</a>
+{% elsif invite == 'https://' %}
+  <a href="{{ settings.discord_url }}" target="_blank" rel="noopener noreferrer">{{ label }}</a>
+{% endif %}

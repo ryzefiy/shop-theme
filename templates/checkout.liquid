@@ -1,6 +1,13 @@
 {% layout 'novinzo' %}
 
+<header class="orbit-checkout-banner">
+  {% render 'brand' %}
+  <a class="return-link" href="/#products"><span aria-hidden="true">←</span> Back to shop</a>
+</header>
+
 <nz-checkout-form
+  {% if settings.dark_checkout %}class="orbit-dark"{% endif %}
+  style="--color-price: {{ settings.accent_color }}"
   store-id="{{ store.id }}"
   currency="{{ store.currencyIsoCode }}"
   data-island="nz-checkout-form"

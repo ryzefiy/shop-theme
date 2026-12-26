@@ -3,52 +3,48 @@
 {% plugin "categories.all" as categories %}
 {% assign selected_category_slug = categoryFilter.slug %}
 {% assign selected_category = null %}
-{% if selected_category_slug and categories %}
+{% if settings.show_category_filter and selected_category_slug and categories %}
   {% assign selected_category = categories | where: 'slug', selected_category_slug | first %}
 {% endif %}
 
-<section class="mb-0 lg:mb-10">
-  <div class="relative max-w-3xl">
-    <h1 class="text-3xl lg:text-6xl font-bold leading-tight mb-5">
-      {%- comment -%}
-        The heading is the theme's `hero_heading` setting; left empty, it is the store's headline.
-        A new store has no headline yet: greet buyers with its name, never a bare "Welcome to".
-      {%- endcomment -%}
-      {%- assign default_headline = 'Welcome to ' | append: store.name -%}
-      {%- assign store_headline = store.headline | default: default_headline -%}
-      <span class="block text-white font-normal">{{ settings.hero_heading | default: store_headline }}</span>
-    </h1>
-    {%- comment -%} An owner who empties the text gets no paragraph, not an empty one. {%- endcomment %}
-    {% if settings.hero_text != blank %}
-      <p class="text-sm lg:text-base text-white/45 mb-7">{{ settings.hero_text }}</p>
+<section class="welcome{% if settings.banner %} custom-cover{% endif %}" id="welcome">
+  {% if settings.banner %}
+    <img class="cover" src="{{ settings.banner }}" fetchpriority="high" alt="">
+  {% else %}
+    <img class="cover" src="{{ 'aura-orbit.webp' | asset_url }}" width="1780" height="510" fetchpriority="high" alt="">
+    {% if settings.orbit_motion %}
+      <div class="starlight" aria-hidden="true"></div>
     {% endif %}
-    {% if settings.show_customer_count and store.customerCount > 50 %}
-      <div class="px-2.5 py-1.5 flex items-center gap-1.5 text-sm rounded-xl bg-black/7.5 text-white/70 w-fit">
-        <img src="{{ 'check.svg' | asset_url }}" alt="" height="16" width="16">
-        Trusted by {{ store.customerCount }}+ Customers
-      </div>
-    {% endif %}
+  {% endif %}
+  <div class="intro">
+    {% if settings.hero_heading != blank %}<p class="eyebrow">{{ settings.hero_heading }}</p>{% endif %}
+    <h1>{{ settings.hero_text | default: settings.brand_name | default: store.name }}{% if settings.hero_text == blank %}<span aria-hidden="true">.</span>{% endif %}</h1>
+    {% if settings.orbit_caption != blank %}<p class="caption">{{ settings.orbit_caption }}</p>{% endif %}
+    <a class="btn primary" href="#products">{{ settings.browse_label | default: 'Explore products' }}{% render 'symbol', icon: 'right' %}</a>
+    {% assign review_prefix = settings.reviews_url | slice: 0, 8 %}
+    <div class="metrics" id="reviews">
+      {% if settings.avg_rating != blank %}
+        <div>
+          {% if review_prefix == 'https://' %}<a href="{{ settings.reviews_url }}" target="_blank" rel="noopener noreferrer">{% endif %}
+          {% render 'symbol', icon: 'star' %}<strong>{{ settings.avg_rating }}</strong> rating
+          {% if review_prefix == 'https://' %}</a>{% endif %}
+        </div>
+      {% endif %}
+      {% if settings.sold_count != blank %}<div><strong>{{ settings.sold_count }}</strong> products sold</div>{% endif %}
+      {% if settings.show_customer_count and store.customerCount > 0 %}<div><strong>{{ store.customerCount }}</strong> customers</div>{% endif %}
+    </div>
   </div>
 </section>
-
-<section class="flex flex-col gap-16">
-  <div class="flex flex-col gap-5 min-[580px]:flex-row min-[580px]:items-center min-[580px]:justify-between">
-    <h2 class="text-base lg:text-xl font-semibold">All Products <span class="opacity-50" aria-hidden="true">&#x2198;</span></h2>
-    {% if settings.show_category_filter %}
-      {%- comment -%}
-        A native select is as wide as its longest option, so one long category name would push
-        the form, and the page with it, past a phone's width. The form stops at its container,
-        and the dropdown block shrinks inside it, cutting the shown name with an ellipsis.
-      {%- endcomment %}
-      <form
-        method="get"
-        action="/"
-        class="flex min-h-10 w-fit max-w-full min-w-0 items-center rounded-2xl bg-card px-4 py-2 text-sm focus-within:ring-1 focus-within:ring-white/20 [&_nz-categories-dropdown]:min-w-0 [&_select]:max-w-full [&_select]:text-ellipsis"
-      >
-        <label for="category" class="shrink-0 text-white/35">Category:</label>
-        {% plugin_block "categories/category-dropdown@1", placeholder: "All categories", selected: selected_category_slug %}
-        <noscript><button type="submit" class="ml-2 text-price">Apply</button></noscript>
-      </form>
+<section id="products" aria-labelledby="catalog-heading">
+  <div class="catalog-top">
+    <h2 id="catalog-heading">{{ settings.catalog_heading | default: 'Products' }}</h2>
+    {% if settings.show_category_filter and categories.size > 0 %}
+      <nav class="categories" aria-label="Product categories">
+        <a href="/#products"{% unless selected_category %} aria-current="page"{% endunless %}>All</a>
+        {% for category in categories %}
+          <a href="/?category={{ category.slug }}#products"{% if selected_category.slug == category.slug %} aria-current="page"{% endif %}>{{ category.name }}</a>
+        {% endfor %}
+      </nav>
     {% endif %}
   </div>
 
@@ -75,7 +71,7 @@
     {% assign visible_product_count = 0 %}
     <ul
       id="product-grid"
-      class="grid grid-cols-1 min-[580px]:grid-cols-2 min-[900px]:grid-cols-3 gap-x-32 gap-y-16 list-none"
+      class="product-grid"
     >
       {% for product in products %}
         {% assign product_hidden = false %}
@@ -112,3 +108,5 @@
     </p>
   {% endif %}
 </section>
+
+{% render 'guide' %}

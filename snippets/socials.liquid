@@ -1,0 +1,10 @@
+{% assign discord = settings.discord_url | slice: 0, 8 %}
+{% assign telegram = settings.telegram_url | slice: 0, 8 %}
+{% assign tiktok = settings.tiktok_url | slice: 0, 8 %}
+{% if discord == 'https://' or telegram == 'https://' or tiktok == 'https://' %}
+<div class="socials {{ position }}">
+  {% if discord == 'https://' %}<a class="discord" href="{{ settings.discord_url }}" aria-label="Discord" target="_blank" rel="noopener noreferrer">{% render 'symbol', icon: 'discord' %}</a>{% endif %}
+  {% if telegram == 'https://' %}<a class="telegram" href="{{ settings.telegram_url }}" aria-label="Telegram" target="_blank" rel="noopener noreferrer">{% render 'symbol', icon: 'telegram' %}</a>{% endif %}
+  {% if tiktok == 'https://' %}<a class="tiktok" href="{{ settings.tiktok_url }}" aria-label="TikTok" target="_blank" rel="noopener noreferrer">{% render 'symbol', icon: 'tiktok' %}</a>{% endif %}
+</div>
+{% endif %}

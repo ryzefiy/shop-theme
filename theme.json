@@ -1,46 +1,280 @@
 {
-  "name": "Starter Theme",
-  "description": "A clean, minimal starter theme for Novinzo storefronts. Perfect for customization.",
-  "author": "Novinzo",
-  "tags": ["minimal", "starter", "clean"],
-  "version": "1.5.7",
-  "changelog": "The order page offers swaps and returns of shipped items when the store has the physical goods plugin and takes them",
+  "name": "Auraservices",
+  "description": "AURA Orbit storefront with a planetary banner, category links and responsive product cards.",
+  "author": "Auraservices",
+  "tags": [
+    "dark",
+    "pink",
+    "digital"
+  ],
+  "version": "1.4.0",
+  "changelog": "Dark AURA Orbit checkout, selectable light mode and matching cart drawer.",
   "status": "published",
   "extends": "starter@1.5.7",
   "settings": [
     {
       "id": "accent_color",
+      "label": "Akzentfarbe",
+      "group": "Branding",
       "type": "color",
-      "label": "Accent colour",
-      "default": "#d4f264"
+      "default": "#ff63ed"
+    },
+    {
+      "id": "dark_checkout",
+      "label": "Dunkler Checkout",
+      "group": "Branding",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "brand_name",
+      "label": "Anzeigename (leer = Shopname)",
+      "group": "Branding",
+      "type": "text",
+      "default": "Auraservices"
+    },
+    {
+      "id": "brand_logo",
+      "label": "Logo",
+      "group": "Branding",
+      "type": "image"
+    },
+    {
+      "id": "banner",
+      "label": "Banner",
+      "group": "Branding",
+      "type": "image"
+    },
+    {
+      "id": "copyright_owner",
+      "label": "Copyright-Name",
+      "group": "Branding",
+      "type": "text",
+      "default": "Auranetwork.cc"
     },
     {
       "id": "hero_heading",
+      "label": "Begrüßung",
+      "group": "Startseite",
       "type": "text",
-      "label": "Heading",
-      "group": "Home page",
       "default": ""
     },
     {
       "id": "hero_text",
+      "label": "Titel (leer = Anzeigename)",
+      "group": "Startseite",
       "type": "textarea",
-      "label": "Text under the heading",
-      "group": "Home page",
-      "default": "Browse our full catalog."
+      "default": ""
+    },
+    {
+      "id": "orbit_caption",
+      "label": "Untertitel im Banner",
+      "group": "Startseite",
+      "type": "textarea",
+      "default": "Digital products and services for your setup."
+    },
+    {
+      "id": "orbit_motion",
+      "label": "Sternenanimation im Orbit-Banner",
+      "group": "Startseite",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "browse_label",
+      "label": "Button",
+      "group": "Startseite",
+      "type": "text",
+      "default": "Explore products"
+    },
+    {
+      "id": "sold_count",
+      "label": "Verkäufe (manuell)",
+      "group": "Startseite",
+      "type": "text",
+      "default": "498"
+    },
+    {
+      "id": "avg_rating",
+      "label": "Bewertung (manuell)",
+      "group": "Startseite",
+      "type": "text",
+      "default": "4.89"
     },
     {
       "id": "show_customer_count",
+      "label": "Zusätzlich Kundenzahl zeigen",
+      "group": "Startseite",
       "type": "boolean",
-      "label": "Show the customer count",
-      "group": "Home page",
-      "default": true
+      "default": false
     },
     {
       "id": "show_category_filter",
+      "label": "Kategoriefilter anzeigen",
+      "group": "Startseite",
       "type": "boolean",
-      "label": "Show the category filter",
-      "group": "Home page",
       "default": true
+    },
+    {
+      "id": "catalog_heading",
+      "label": "Produktüberschrift",
+      "group": "Startseite",
+      "type": "text",
+      "default": "Products"
+    },
+    {
+      "id": "about_text",
+      "label": "Über uns (optional)",
+      "group": "Startseite",
+      "type": "textarea",
+      "default": ""
+    },
+    {
+      "id": "discord_url",
+      "label": "Discord URL",
+      "group": "Links (https://)",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "telegram_url",
+      "label": "Telegram URL",
+      "group": "Links (https://)",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "tiktok_url",
+      "label": "TikTok URL",
+      "group": "Links (https://)",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "reviews_url",
+      "label": "Reviews URL",
+      "group": "Links (https://)",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "support_url",
+      "label": "Support URL",
+      "group": "Links (https://)",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "show_steps",
+      "label": "Kaufschritte anzeigen",
+      "group": "How does it work?",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "step_title_1",
+      "label": "Schritt 1",
+      "group": "How does it work?",
+      "type": "text",
+      "default": "Select a product"
+    },
+    {
+      "id": "step_text_1",
+      "label": "Beschreibung 1",
+      "group": "How does it work?",
+      "type": "textarea",
+      "default": "Open a product, compare the available options and add your selection to the cart."
+    },
+    {
+      "id": "step_title_2",
+      "label": "Schritt 2",
+      "group": "How does it work?",
+      "type": "text",
+      "default": "Check out"
+    },
+    {
+      "id": "step_text_2",
+      "label": "Beschreibung 2",
+      "group": "How does it work?",
+      "type": "textarea",
+      "default": "Review your items, apply any discounts and choose a payment method at checkout."
+    },
+    {
+      "id": "step_title_3",
+      "label": "Schritt 3",
+      "group": "How does it work?",
+      "type": "text",
+      "default": "Receive your product"
+    },
+    {
+      "id": "step_text_3",
+      "label": "Beschreibung 3",
+      "group": "How does it work?",
+      "type": "textarea",
+      "default": "Open your order to see delivery details. If your service requires activation, contact us with your order number."
+    },
+    {
+      "id": "show_faq",
+      "label": "FAQ anzeigen",
+      "group": "FAQ",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "question_1",
+      "label": "Frage 1",
+      "group": "FAQ",
+      "type": "text",
+      "default": "What payment methods do you accept?"
+    },
+    {
+      "id": "answer_1",
+      "label": "Antwort 1",
+      "group": "FAQ",
+      "type": "textarea",
+      "default": "You’ll see the payment options available for your order at checkout, before you confirm the purchase."
+    },
+    {
+      "id": "question_2",
+      "label": "Frage 2",
+      "group": "FAQ",
+      "type": "text",
+      "default": "Where can I find my order?"
+    },
+    {
+      "id": "answer_2",
+      "label": "Antwort 2",
+      "group": "FAQ",
+      "type": "textarea",
+      "default": "Open My orders and sign in with the email you used at checkout. Select your order to see its status and delivery details."
+    },
+    {
+      "id": "question_3",
+      "label": "Frage 3",
+      "group": "FAQ",
+      "type": "text",
+      "default": "How do I make a purchase?"
+    },
+    {
+      "id": "answer_3",
+      "label": "Antwort 3",
+      "group": "FAQ",
+      "type": "textarea",
+      "default": "Select a product, choose an option and add it to your cart. Open the cart and continue to checkout to place your order."
+    },
+    {
+      "id": "question_4",
+      "label": "Frage 4",
+      "group": "FAQ",
+      "type": "text",
+      "default": "What is the return policy for purchases?"
+    },
+    {
+      "id": "answer_4",
+      "label": "Antwort 4",
+      "group": "FAQ",
+      "type": "textarea",
+      "default": "Please review the product details and our refund policy before you buy. If you have a question about a specific order, contact support with your order number."
     }
   ]
 }
